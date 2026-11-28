@@ -664,28 +664,32 @@ const mobiElliptical: AppRecord = {
   supportedLocales: ["zh-Hans"],
   contactEmail: publicContactEmail,
   icon: "/assets/apps/mobi-elliptical/web/icon.webp",
-  screenshots: ["/assets/apps/mobi-elliptical/web/screen-01.webp"],
+  screenshots: [
+    "/assets/apps/mobi-elliptical/web/screen-01.webp",
+    "/assets/apps/mobi-elliptical/web/screen-02.webp",
+    "/assets/apps/mobi-elliptical/web/screen-03.webp"
+  ],
   copy: {
     "zh-Hans": {
       eyebrow: "连接椭圆机，记录每次训练",
-      summary: "用 iPhone 连上莫比椭圆机，边练边看数据，训练结束后回看记录。",
+      summary: "在 iPhone 上通过蓝牙连接兼容的椭圆机，查看踏频、有效训练时间和设备阻力。训练结束后可回看本机记录。",
       features: [
-        { title: "先把设备连上", description: "搜索并保存兼容的莫比椭圆机，连接状态和设备信息都在本机管理。" },
-        { title: "训练数据实时显示", description: "训练时查看踏频、速度、功率、里程、热量和训练时间；设备没有提供的指标会显示为“--”。" },
-        { title: "阻力可以直接调", description: "在支持的设备上直接调整阻力等级，手机上的操作和设备反馈保持同步。" },
-        { title: "暂停后还能接着练", description: "暂停后会保留上次的时间、里程和热量；暂停超过三十分钟，训练会自动结束并归档。" },
-        { title: "训练记录保存在本机", description: "每次训练都会保存到本机，首页可以查看近七日消耗、体重趋势和历史详情，不需要账号或云端服务。" }
+        { title: "连接兼容设备", description: "进入设置中的设备管理，扫描和连接兼容的蓝牙椭圆机。" },
+        { title: "实时训练数据", description: "训练时查看踏频、有效训练时间和设备回报的阻力。设备心率仅在硬件提供时显示。" },
+        { title: "调阻与训练方案", description: "在设备支持时可手动调阻，也可以编辑和使用阶段训练方案。" },
+        { title: "保存训练记录", description: "训练记录默认保存在本机。停踩后可自动暂停，重新踩踏后恢复。" },
+        { title: "Apple 健康", description: "经系统授权可保存训练。Apple Watch 可连接兼容设备，并读取本次运动的心率和活动能量。" }
       ]
     }
   },
   pricing: {
     "zh-Hans": { value: "¥12", note: "一次性买断，无订阅" }
   },
-  release: release("1.0.0", {
-    "zh-Hans": ["首发版本只支持莫比椭圆机。", "加入训练记录、暂停归档、阻力调节、历史分析和隐私说明。"]
-  }, "1"),
+  release: release("1.0", {
+    "zh-Hans": ["支持兼容椭圆机的蓝牙连接、训练记录和阻力调节。", "提供 Apple 健康权限说明和数据来源。"]
+  }, "10"),
   listings: {
-    CN: plannedWithoutStorefront("CN", "Mobi椭圆机")
+    CN: plannedWithoutStorefront("CN", "椭圆机训练")
   }
 };
 
