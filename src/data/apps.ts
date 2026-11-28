@@ -693,6 +693,44 @@ const mobiElliptical: AppRecord = {
   }
 };
 
-export const apps = [mobiElliptical, perfectlist, meowtalkDiary, myBookmarks, jiajiaIdPhoto, partyGames, banzhuren, appstoryline, fuzhixingDashcam] as const satisfies readonly AppRecord[];
+const shixian: AppRecord = {
+  slug: "shixian",
+  appStoreId: "6837670888",
+  supportedLocales: ["zh-Hans", "en"],
+  contactEmail: publicContactEmail,
+  icon: "/assets/apps/shixian/web/icon.webp",
+  screenshots: ["/assets/apps/shixian/web/tuner.webp"],
+  copy: {
+    "zh-Hans": {
+      eyebrow: "从调音到跟弹",
+      summary: "吉他助手把调音、读谱、练习和回放放在 iPhone 和 iPad 上。也可用配对的 Apple Watch 进行腕部打点和拨弦。",
+      features: [
+        { title: "吉他调音", description: "使用麦克风识别琴弦音高，查看频率和音分偏差。" },
+        { title: "曲谱与试听", description: "阅读六线谱和简谱，调节速度并从指定小节开始试听。" },
+        { title: "模拟吉他", description: "在触屏上拨弦、扫弦，练习和弦或旋律。" },
+        { title: "节拍练习", description: "按节拍完成拨弦，查看每轮练习的命中与连击。" },
+        { title: "练习回放", description: "保存回放并查看个人练习成绩。" }
+      ]
+    },
+    en: {
+      eyebrow: "Tune, read, and play along",
+      summary: "Guitar Assistant brings guitar tuning, sheet music, practice, and replays to iPhone and iPad. Use a paired Apple Watch for wrist taps or strums.",
+      features: [
+        { title: "Guitar tuner", description: "Use the microphone to identify a string's pitch and see its frequency and deviation in cents." },
+        { title: "Notation and playback", description: "Read guitar tabs and numbered notation, adjust the tempo, and listen from a selected measure." },
+        { title: "Touch guitar", description: "Pick or strum the strings on screen to practice chords and melodies." },
+        { title: "Rhythm practice", description: "Pick to the beat and see your timing and streaks after each round." },
+        { title: "Practice replays", description: "Save a replay and revisit your practice results." }
+      ]
+    }
+  },
+  release: release("1.0", {
+    "zh-Hans": ["支持调音、曲谱试听、模拟吉他、节拍和和弦练习。", "支持保存练习回放，配对的 Apple Watch 可用于打点和拨弦。"],
+    en: ["Tune your guitar, listen to scores, and practice rhythm and chords on the touch guitar.", "Save replays and use a paired Apple Watch for taps or strums."]
+  }),
+  listings: { CN: plannedWithoutStorefront("CN", "吉他助手") }
+};
+
+export const apps = [shixian, mobiElliptical, perfectlist, meowtalkDiary, myBookmarks, jiajiaIdPhoto, partyGames, banzhuren, appstoryline, fuzhixingDashcam] as const satisfies readonly AppRecord[];
 
 export const appsBySlug = Object.fromEntries(apps.map((app) => [app.slug, app])) as Record<string, AppRecord>;

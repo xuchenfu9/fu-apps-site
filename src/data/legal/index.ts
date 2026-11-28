@@ -7,6 +7,7 @@ import { partyGamesLegal } from "./party-games";
 import { perfectlistLegal } from "./perfectlist";
 import { fuzhixingDashcamLegal } from "./fuzhixing-dashcam";
 import { mobiEllipticalLegal } from "./mobi-elliptical";
+import { shixianLegal } from "./shixian";
 import type { AppLegalDocuments } from "./types";
 
 export type { AppLegalDocuments, LegalDocument, LegalKind, LegalSection } from "./types";
@@ -20,5 +21,6 @@ export const legalDocumentsBySlug: Record<string, AppLegalDocuments> = {
   banzhuren: banzhurenLegal,
   appstoryline: appstorylineLegal,
   "fuzhixing-dashcam": fuzhixingDashcamLegal,
-  "mobi-elliptical": mobiEllipticalLegal
+  "mobi-elliptical": mobiEllipticalLegal,
+  shixian: shixianLegal
 };
