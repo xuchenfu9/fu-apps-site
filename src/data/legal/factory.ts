@@ -147,9 +147,10 @@ export function createLegalDocuments(profile: LegalProfile): AppLegalDocuments {
       const localServiceBullets = serviceBullets(profile, label, locale);
       const updatedAt = profile.updatedAt ?? "2026-07-28";
       const retentionDetails = localizedValue(profile.retentionDetails ?? {}, locale) || label.retentionBody;
+      const onlineUsage = localizedValue(profile.onlineUsageDetails ?? {}, locale);
       const privacy = document(label.privacy, [
         { title: label.operator, paragraphs: [`${localizedValue(profile.names, locale)} · ${profile.operator}`, label.controller] },
-        { title: label.information, paragraphs: [label.data(localizedValue(profile.contentKinds, locale)), label.local] },
+        { title: label.information, paragraphs: [label.data(localizedValue(profile.contentKinds, locale)), label.local, ...(onlineUsage ? [onlineUsage] : [])] },
         { title: label.permissions, paragraphs: profile.permissions.length ? [] : [label.local], bullets: localServiceBullets },
         { title: label.retention, paragraphs: [retentionDetails] },
         { title: label.contact, paragraphs: [profile.email] }

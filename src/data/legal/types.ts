@@ -36,6 +36,7 @@ export interface LegalProfile {
   usesStoreKit: boolean;
   usesWeatherKit?: boolean;
   localSharing?: Partial<Record<Locale, string>>;
+  onlineUsageDetails?: Partial<Record<Locale, string>>;
   purchaseDetails?: Partial<Record<Locale, string>>;
   retentionDetails?: Partial<Record<Locale, string>>;
   updatedAt?: string;
